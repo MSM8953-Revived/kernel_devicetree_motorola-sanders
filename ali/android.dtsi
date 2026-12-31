@@ -27,6 +27,8 @@
 
 &firmware {
 	android {
+		/* dm-verity only, no AVB */
+		/delete-node/ vbmeta;
 		fstab {
 			system {
 				compatible = "android,system";
