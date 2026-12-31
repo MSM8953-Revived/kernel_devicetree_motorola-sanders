@@ -28,6 +28,11 @@
 	};
 };
 
+&flash_led {
+	/delete-property/ qcom,clamp-curr;
+	qcom,clamp-current = <200>;
+};
+
 &spmi_bus {
 	qcom,pm8953@0 {
 		/delete-node/ qcom,leds@a300;
