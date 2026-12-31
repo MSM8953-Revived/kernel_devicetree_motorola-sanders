@@ -25,6 +25,11 @@
 	};
 };
 
+&flash_led {
+	/delete-property/ qcom,clamp-curr;
+	qcom,clamp-current = <200>;
+};
+
 &pmi8950_mpps {
 	mpp@a100 { /* MPP2 MOD_MPHY_I2S_SEL */
 		qcom,mode = <1>;	/* Digital output */
