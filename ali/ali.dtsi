@@ -17,7 +17,6 @@
 #include "carrier-channel-ids.dtsi"
 #include "include/moto-mem-reserve.h"
 #include "dsi-panel/dsi-panel-mot-dummy-qhd-video.dtsi"
-#include "android.dtsi"
 #include "audio.dtsi"
 #include "battery.dtsi"
 #include "bus.dtsi"
