@@ -10,19 +10,9 @@
  * GNU General Public License for more details.
  */
 
-#include "../common/pmi8950.dtsi"
+#include "../common/charging-led.dtsi"
 
-&spmi_bus {
-	qcom,pmi8950@2 {
-		mot_leds: qcom,leds@1000 {
-			status = "ok";
-			reg = <0x1000 0x100>;
-			compatible = "qcom,leds-atc";
-			linux,name = "charging";
-			qcom,ctrl-reg = <0x243>;
-		};
-	};
-};
+#include "../common/pmi8950.dtsi"
 
 &spmi_bus {
 	qcom,pm8953@0 {

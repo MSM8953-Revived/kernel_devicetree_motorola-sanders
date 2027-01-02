@@ -10,14 +10,8 @@
  * GNU General Public License for more details.
  */
 
-&soc {
-	dummy_vreg: dummy_vreg {
-		compatible = "regulator-fixed";
-		status = "ok";
-		regulator-name = "dummy_vreg";
-		regulator-always-on;
-	};
-};
+#include "../common/dummy-vreg.dtsi"
+#include "../common/regulator.dtsi"
 
 &pm8953_l23 {
 	qcom,init-voltage = <1200000>;
@@ -39,10 +33,11 @@
 	qcom,init-voltage = <1000000>;
 };
 
-&pm8953_l6 {
+&pm8953_l22 {
 	regulator-always-on;
 };
 
-&pm8953_l22 {
-	regulator-always-on;
+/* only L6 is always on here */
+&pm8953_l10 {
+	/delete-property/ regulator-always-on;
 };

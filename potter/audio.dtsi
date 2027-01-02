@@ -10,6 +10,8 @@
  * GNU General Public License for more details.
  */
 
+#include "../common/marley-slim.dtsi"
+
 &soc {
 	alsa_to_h2w {
 		compatible = "mmi,alsa-to-h2w";
@@ -82,15 +84,6 @@
 				<&pmic_analog_codec>;
 		asoc-codec-names = "msm-stub-codec.1", "msm-dig-codec",
 					"analog-codec";
-	};
-};
-
-&slim_msm {
-	status = "disabled";
-	/delete-node/ tasha_codec;
-	marley-codec {
-		compatible = "cirrus,marley-slim-audio";
-		elemental-addr = [00 7F 60 63 FA 01];
 	};
 };
 

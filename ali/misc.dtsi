@@ -10,38 +10,13 @@
  * GNU General Public License for more details.
  */
 
+#include "../common/no-wsa881x.dtsi"
+#include "../common/gladiator.dtsi"
+#include "../common/smp2p-dup.dtsi"
+#include "../common/tz-gpios.dtsi"
+
 #include "../common/misc.dtsi"
 #include "../common/fusb302.dtsi"
-
-/delete-node/ &wsa881x_i2c_45;
-/delete-node/ &wsa881x_i2c_f;
-/delete-node/ &wsa881x_analog_vi_gpio;
-/delete-node/ &wsa881x_analog_clk_gpio;
-/delete-node/ &wsa881x_analog_reset_gpio;
-
-/ {
-	/* techpack/audio-legacy: the stock ADSP firmware needs these */
-	qcom,enable-legacy-adsp-hacks;
-};
-
-&soc {
-	qcom,msm-gladiator@b1c0000 {
-		interrupts = <0 22 IRQ_TYPE_LEVEL_HIGH>;
-	};
-
-	/* duplicates of the smp2p nodes of msm8953.dtsi */
-	qcom,smp2p-modem@0x0b011008 {
-		status = "disabled";
-	};
-
-	qcom,smp2p-wcnss@0x0b011008 {
-		status = "disabled";
-	};
-
-	qcom,smp2p-adsp@0x0b011008 {
-		status = "disabled";
-	};
-};
 
 &soc {
 	qusb_phy: qusb@79000 {
@@ -82,9 +57,4 @@
 	qcom,vidc@1d00000 {
 		qcom,never-unload-fw;
 	};
-};
-
-/* owned by TrustZone (fingerprint SPI, 96-99, among them): any access aborts */
-&tlmm {
-	gpio-reserved-ranges = <96 4>, <111 1>, <126 1>;
 };

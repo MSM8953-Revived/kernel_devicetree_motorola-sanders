@@ -4,7 +4,6 @@
 		i2c3 = &i2c_3;
 		/delete-property/ i2c6;
 		i2c7 = &i2c_7;
-		spi8 = &spi_8;
 		/delete-property/ spi3;
 	};
 };
@@ -18,24 +17,5 @@
 	i2c_3: i2c@78b7000 { /* BLSP1 QUP3 */
 		clocks = <&clock_gcc clk_gcc_blsp1_ahb_clk>,
 			<&clock_gcc clk_gcc_blsp1_qup3_i2c_apps_clk>;
-	};
-
-	spi_8: spi@7af8000 { /* BLSP2 QUP3 */
-		compatible = "qcom,spi-qup-v2";
-		status = "ok";
-		#address-cells = <1>;
-		#size-cells = <0>;
-		reg-names = "spi_physical";
-		reg = <0x07af8000 0x600>;
-		interrupt-names = "spi_irq";
-		interrupts = <0 302 IRQ_TYPE_LEVEL_HIGH>;
-		spi-max-frequency = <19200000>;
-
-		pinctrl-names = "spi_default", "spi_sleep";
-		pinctrl-0 = <&spi_8_active>;
-		pinctrl-1 = <&spi_8_sleep>;
-		qcom,infinite-mode = <0>;
-		qcom,master-id = <84>;
-		qcom,use-pinctrl;
 	};
 };

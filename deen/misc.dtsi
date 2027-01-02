@@ -11,6 +11,7 @@
  */
 
 #include "../common/misc.dtsi"
+#include "../common/gladiator.dtsi"
 #include "../common/fusb302.dtsi"
 
 /delete-node/ &wcd9335;
@@ -22,10 +23,6 @@
 };
 
 &soc {
-	qcom,msm-gladiator@b1c0000 {
-		interrupts = <0 22 IRQ_TYPE_LEVEL_HIGH>;
-	};
-
         qusb_phy: qusb@79000 {
                 qcom,qusb-phy-init-seq = <0xF8 0x80
                                         0x97 0x84

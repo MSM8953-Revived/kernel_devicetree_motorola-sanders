@@ -10,7 +10,7 @@
  * GNU General Public License for more details.
  */
 
-#include "../common/display.dtsi"
+#include "../common/display-no-vdd.dtsi"
 #include "dsi-panel/dsi-panel-mot-tianma-586-720p-vid.dtsi"
 #include "dsi-panel/dsi-panel-mot-nova-586-hd-vid.dtsi"
 

@@ -1,0 +1,123 @@
+/*
+ * Copyright (c) 2016, Motorola Mobility Inc. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/* PN544 NFC controller on I2C5 and its pin states */
+
+#include <dt-bindings/pinctrl/qcom,pmic-gpio.h>
+
+&tlmm {
+	i2c_5 {
+		i2c_5_active: i2c_5_active {
+			/* active state */
+			mux {
+				pins = "gpio18", "gpio19";
+				function = "blsp_i2c5";
+			};
+
+			config {
+				pins = "gpio18", "gpio19";
+				drive-strength = <2>;
+				bias-disable;
+			};
+		};
+
+		i2c_5_sleep: i2c_5_sleep {
+			/* suspended state */
+			mux {
+				pins = "gpio18", "gpio19";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio18", "gpio19";
+				drive-strength = <2>;
+				bias-disable;
+			};
+		};
+	};
+
+	pmx_nfc_irq {
+		pins = "gpio17";
+		qcom,pin-func = <0>;
+		qcom,num-grp-pins = <1>;
+		label = "nfc_irq";
+
+		nfc_irq_default: default {
+			bias-pull-down;
+			drive-strength = <2>;
+		};
+	};
+
+	pmx_nfc_pwr {
+		pins = "gpio16";
+		qcom,num-grp-pins = <1>;
+		qcom,pin-func = <0>;
+		label = "nfc_pwr";
+
+		nfc_pwr_default: default {
+			bias-pull-down;
+			output-low;
+			drive-strength = <2>;
+		};
+	};
+
+	pmx_nfc_firm {
+		pins = "gpio62";
+		qcom,num-grp-pins = <1>;
+		qcom,pin-func = <0>;
+		label = "nfc_firm";
+
+		nfc_firm_default: default {
+			bias-pull-down;
+			output-low;
+			drive-strength = <2>;
+		};
+	};
+};
+
+&i2c_5 {
+	pnxxx: pnxxx@28 {
+	    compatible = "nxp,pn544";
+	    reg = <0x28>;
+	    interrupt-parent = <&tlmm>;
+	    interrupts = <17 0>;
+	    gpios = <&tlmm 17 0>, /* IRQ */
+	    <&tlmm 16 0>, /* VEN */
+	    <&tlmm 62 0>; /* Firmware */
+
+	    nxp,pnxxx-discharge-delay = <100>;
+	    nxp,pnxxx-ven-inv-polarity = <0>;
+
+	    pinctrl-names = "default";
+	    pinctrl-0 = <&nfc_irq_default &nfc_pwr_default
+			 &nfc_firm_default &nfc_refclk_default>;
+
+	    qcom,clk-gpio = <&pm8953_gpios 2 0x00>;
+	    qcom,clk-src = "BBCLK2";
+	    clocks = <&clock_gcc clk_bb_clk2_pin>;
+	    clock-names = "ref_clk";
+	};
+};
+
+&pm8953_gpios {
+	nfc_refclk_default: nfc-refclk-default {
+		pins = "gpio2";
+		function = "normal";
+		input-enable;
+		output-disable;
+		bias-disable;
+		drive-push-pull;
+		qcom,drive-strength = <PMIC_GPIO_STRENGTH_HIGH>;
+		power-source = <2>;
+	};
+};

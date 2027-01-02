@@ -10,6 +10,8 @@
  * GNU General Public License for more details.
  */
 
+#include "../common/dummy-vreg.dtsi"
+
 &pmic_analog_codec {
 	status = "disabled";
 };
@@ -263,13 +265,6 @@
 		dai_mi2s5: qcom,msm-dai-q6-mi2s-senary {
 			status = "disabled";
 		};
-	};
-
-	dummy_vreg: dummy_vreg {
-		compatible = "regulator-fixed";
-		status = "ok";
-		regulator-name = "dummy_vreg";
-		regulator-always-on;
 	};
 };
 

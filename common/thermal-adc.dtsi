@@ -26,10 +26,6 @@
 		io-channels = <&pm8953_vadc VADC_P_MUX2_1_1>;
 		io-channel-names = "sensor-channel";
 	};
-
-	qcom,bcl {
-		qcom,bcl-charger-mitigate-enable;
-	};
 };
 
 &pm8953_vadc {
@@ -51,8 +47,4 @@
 	chg-temp-adc {
 		thermal-sensors = <&chg_therm_sensor>;
 	};
-};
-
-&pmi8950_vadc {
-	/delete-node/ chan@d;
 };

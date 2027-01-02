@@ -11,11 +11,8 @@
  */
 
 #include "../common/storage.dtsi"
+#include "../common/sdcard-cd.dtsi"
 
 &sdhc_2 {
-	interrupt-map = <0 &intc 0 125 IRQ_TYPE_LEVEL_HIGH
-		1 &intc 0 221 IRQ_TYPE_LEVEL_HIGH
-		2 &tlmm 133 0>;
-	cd-gpios = <&tlmm 133 0x0>;
 	qcom,cd-wakeup;
 };

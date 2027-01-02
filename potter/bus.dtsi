@@ -10,31 +10,7 @@
  * GNU General Public License for more details.
  */
 
-&i2c_2 {
-	pinctrl-names = "i2c_active", "i2c_sleep";
-	pinctrl-0 = <&i2c_2_active>;
-	pinctrl-1 = <&i2c_2_sleep>;
-	/delete-node/ adv7533@39;
-};
-
-&i2c_3 {
-	pinctrl-names = "i2c_active", "i2c_sleep";
-	pinctrl-0 = <&i2c_3_active>;
-	pinctrl-1 = <&i2c_3_sleep>;
-};
-
-&blsp1_uart0 {
-	status = "ok";
-	pinctrl-names = "default";
-	pinctrl-0 = <&uart_console_active>;
-};
-
-/ {
-	aliases {
-		i2c5 = &i2c_5;
-		/delete-property/ spi3;
-	};
-};
+#include "../common/bus.dtsi"
 
 / {
 	aliases {
@@ -43,18 +19,10 @@
 		i2c6 = &i2c_6;
 		spi1 = &spi_1;
 		spi4 = &spi_4;
-		spi8 = &spi_8;
 	};
 };
 
 &soc {
-	/delete-node/ sound-9335;
-	/delete-node/ uart@78b0000;
-	/delete-node/ uart@7aef000;
-	/delete-node/ spi@78b7000;
-	/delete-node/ adv_vreg;
-	/delete-node/ eldo2;
-
 	/* Placeholder for SPI defined later */
 	spi_1: spi@7575000 { };
 };
@@ -85,5 +53,4 @@
 
 	clocks = <&clock_gcc clk_gcc_blsp1_ahb_clk>,
 		<&clock_gcc clk_gcc_blsp1_qup1_spi_apps_clk>;
-
 };

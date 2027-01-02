@@ -1,3 +1,5 @@
+#include "../common/charging-led.dtsi"
+
 #include "../common/pmi8950.dtsi"
 
 &pmi8950_mpps {
@@ -27,15 +29,3 @@
 #endif
 
 /* Aljeter-specific configuration */
-
-&spmi_bus {
-	qcom,pmi8950@2 {
-		qcom,leds@1000 {
-			status = "ok";
-			reg = <0x1000 0x100>;
-			compatible = "qcom,leds-atc";
-			linux,name = "charging";
-			qcom,ctrl-reg = <0x243>;
-		};
-	};
-};

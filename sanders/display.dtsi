@@ -1,4 +1,4 @@
-#include "../common/display.dtsi"
+#include "../common/display-no-vdd.dtsi"
 #include "dsi-panel/dsi-panel-mot-tianma-550-1080p-vid.dtsi"
 #include "dsi-panel/dsi-panel-mot-djn-550-1080p-vid.dtsi"
 
