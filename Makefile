@@ -12,6 +12,7 @@ dtb-$(CONFIG_MACH_MOTOROLA_SANDERS) += msm8953-sanders-p4.dtb
 dtb-$(CONFIG_MACH_MOTOROLA_ALJETER) += msm8937-aljeter-p0.dtb
 dtb-$(CONFIG_MACH_MOTOROLA_ALI) += sdm450-ali-pvt1.dtb
 dtb-$(CONFIG_MACH_MOTOROLA_ALI) += sdm450-ali-pvt2.dtb
+dtb-$(CONFIG_MACH_MOTOROLA_POTTER) += msm8953-potter-p3a.dtb
 
 always		:= $(dtb-y)
 subdir-y	:= $(dts-dirs)
