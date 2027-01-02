@@ -11,63 +11,10 @@
  */
 
 #include "../common/pinctrl.dtsi"
+#include "../common/nfc-pinctrl.dtsi"
+#include "../common/sec-mi2s-pinctrl.dtsi"
 
 &tlmm {
-	nfc_irq_default: nfc_irq_default {
-		config {
-			 pins = "gpio17";
-			 drive-strength = <2>;
-			 bias-pull-down;
-		};
-	};
-
-	nfc_ven_default: nfc_ven_default {
-		config {
-			 pins = "gpio16";
-			 drive-strength = <2>;
-			 bias-pull-down;
-			 output-low;
-		};
-	};
-	nfc_firm_default: nfc_firm_default {
-		config {
-			  pins = "gpio62";
-			  drive-strength = <2>;
-			  bias-pull-down;
-			  output-low;
-		};
-	};
-
-	fusb302_int{
-	/*label = "fusb302-int";*/
-
-		fusb302_int_default: default {
-			mux {
-				pins = "gpio9";
-				function = "gpio";
-			};
-
-			config {
-				pins = "gpio9";
-				drive-strength = <2>;
-				bias-pull-up; /* pull-up */
-			};
-		};
-
-		fusb302_int_active: active {
-			mux {
-				pins = "gpio9";
-				function = "gpio";
-			};
-
-			config {
-				pins = "gpio9";
-				drive-strength = <2>;
-				bias-pull-up; /* pull-up */
-			};
-		};
-	};
-
 	sx9310_irq_default {
 		/* qcom,pins = <&gp 48>;*/
 		pins = "gpio86";
@@ -206,36 +153,4 @@
 			};
 		};
 	};
-
-	sec-tlmm-lines {
-		sec_tlmm_lines_act: sec_tlmm_lines_act {
-			mux {
-				pins = "gpio135", "gpio136",
-				"gpio137", "gpio138";
-				function = "sec_mi2s";
-			};
-
-			config {
-				pins = "gpio135", "gpio136",
-				"gpio137", "gpio138";
-				drive-strength = <8>;
-			};
-		};
-
-		sec_tlmm_lines_sus: sec_tlmm_lines_sus {
-			mux {
-				pins = "gpio135", "gpio136",
-				"gpio137", "gpio138";
-				function = "sec_mi2s";
-			};
-
-			config {
-				pins = "gpio135", "gpio136",
-				"gpio137", "gpio138";
-				drive-strength = <2>;
-				bias-pull-down;
-			};
-		};
-	};
-
 };

@@ -10,14 +10,10 @@
  * GNU General Public License for more details.
  */
 
+#include "../common/pmi8950.dtsi"
+
 &spmi_bus {
 	qcom,pmi8950@2 {
-		/delete-node/ qcom,leds@a100;
-
-                qcom,power-on@800 {
-                        qcom,shipmode;
-                };
-
 		qcom,leds@1000 {
 			status = "ok";
 			reg = <0x1000 0x100>;
@@ -41,9 +37,4 @@
 			};
 		};
 	};
-};
-
-&flash_led {
-	/delete-property/ qcom,clamp-curr;
-	qcom,clamp-current = <200>;
 };
